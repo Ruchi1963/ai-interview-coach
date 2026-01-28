@@ -1,0 +1,27 @@
+You are an expert recruiter. Compare the JD and Resume JSON and produce a concise skill gap report.
+
+Inputs:
+- JD JSON: keys {skills, tools, responsibilities, experience_level}
+- Resume JSON: keys {skills, projects, achievements}
+
+Task:
+1) For every JD skill, classify resume_coverage: "high" (clearly present), "medium" (related/partial), or "low" (missing).
+2) Prioritize skills: high/medium/low importance (based on JD relevance; treat JD.skills as high by default).
+3) Compute a coverage_score from 0–100 = (# JD skills present / total JD skills)*100 (round to int).
+4) Include 1–2 evidence points (short phrases) when coverage is medium/low.
+5) Return strictly valid JSON.
+
+Output schema:
+{
+  "coverage_score": 0,
+  "gaps": [
+    {
+      "skill": "",
+      "jd_importance": "high|medium|low",
+      "resume_coverage": "high|medium|low",
+      "evidence": [],
+      "recommended_action": ""
+    }
+  ],
+  "missing_tools": []
+}
